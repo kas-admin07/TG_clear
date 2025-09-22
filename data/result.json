@@ -1,0 +1,22 @@
+{
+  "name": "ОШИБКА ВЫЖИВШЕГО Chat",
+  "type": "private_supergroup",
+  "id": 2129366299,
+  "messages": [
+    {
+      "id": 1,
+      "type": "service",
+      "date": "2024-01-13T17:27:21",
+      "actor": "ОШИБКА ВЫЖИВШЕГО Chat",
+      "action": "create_channel",
+      "text": ""
+    },
+    {
+      "id": 3,
+      "type": "message",
+      "date": "2024-01-13T17:30:34",
+      "from": "ОШИБКА ВЫЖИВШЕГО",
+      "text": "Как же это сложно!"
+    }
+  ]
+}
