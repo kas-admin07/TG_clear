@@ -245,7 +245,11 @@ class TGClearGUI(QWidget):
                 "id": data.get("id", None),
                 "messages": filtered
             }
-            out_path = f"./data/{name}_offline.json"
+            # Используем абсолютный путь для сохранения файла
+            data_dir = os.path.join(project_root, "data")
+            if not os.path.exists(data_dir):
+                os.makedirs(data_dir)
+            out_path = os.path.join(data_dir, f"{name}_offline.json")
             with open(out_path, "w", encoding="utf-8") as f:
                 json.dump(result, f, ensure_ascii=False, indent=2)
             self.last_result_path = out_path

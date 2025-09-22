@@ -10,7 +10,9 @@ from pydantic import BaseModel, Field
 from typing import List, Optional, Any, Dict, Union
 
 # Создаем директории, если они не существуют
-for dir_path in ["data", "logs"]:
+project_root = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
+for dir_name in ["data", "logs"]:
+    dir_path = os.path.join(project_root, dir_name)
     if not os.path.exists(dir_path):
         os.makedirs(dir_path)
 
@@ -198,14 +200,20 @@ async def process_json(
             "messages": filtered_messages
         }
 
-        # Сохраняем результат в файл
-        file_path = os.path.abspath(f"./data/{name}.json")
+        # Сохраняем результат в файл - используем абсолютный путь к корневой папке проекта
+        project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+        data_dir = os.path.join(project_root, "data")
+        if not os.path.exists(data_dir):
+            os.makedirs(data_dir)
+        file_path = os.path.join(data_dir, f"{name}.json")
         with open(file_path, "w", encoding="utf-8") as f:
             json.dump(result, f, ensure_ascii=False, indent=2)
 
         return OutputData(result="ok", messages=filtered_messages, file=file_path)
     except Exception as e:
-        # Логируем ошибку
-        with open("./logs/error.log", "a", encoding="utf-8") as log:
+        # Логируем ошибку - используем абсолютный путь
+        logs_dir = os.path.join(project_root, "logs")
+        error_log_path = os.path.join(logs_dir, "error.log")
+        with open(error_log_path, "a", encoding="utf-8") as log:
             log.write(traceback.format_exc() + "\n")
         raise HTTPException(status_code=500, detail=str(e))
