@@ -21,6 +21,7 @@ build/
 *.env
 *.session
 *.session-journal
+Sessions/
 
 # Игнорируем папки с данными, если они содержат личные данные
 # data/
@@ -40,3 +41,17 @@ build/
 # Игнорируем системные файлы Windows
 Thumbs.db
 .DS_Store
+
+# Игнорируем позиционные тестовые файлы
+test_*
+check_*
+files_check_result.txt
+simple_test.txt
+test_write.txt
+
+# Игнорируем позиционные тестовые JSON файлы
+data/2.json
+data/22.json
+data/sample_input.json
+data/test_save_check.json
+data/"ОЙК ВЛЕЙВЕГО Chat_offline.json"
