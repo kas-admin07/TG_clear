@@ -212,7 +212,10 @@ async def process_json(
         return OutputData(result="ok", messages=filtered_messages, file=file_path)
     except Exception as e:
         # Логируем ошибку - используем абсолютный путь
+        project_root = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
         logs_dir = os.path.join(project_root, "logs")
+        if not os.path.exists(logs_dir):
+            os.makedirs(logs_dir)
         error_log_path = os.path.join(logs_dir, "error.log")
         with open(error_log_path, "a", encoding="utf-8") as log:
             log.write(traceback.format_exc() + "\n")
